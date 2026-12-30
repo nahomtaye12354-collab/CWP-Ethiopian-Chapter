@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core obsidian & charcoal futuristic palette */
+  --color-obsidian: #080a08;
+  --color-obsidian-soft: #0c100c;
+  --color-charcoal: #121712;
+  --color-charcoal-elevated: #171d17;
+  --color-lime: #c8ff2e;
+  --color-lime-hover: #d7ff59;
+  --color-lime-dim: rgba(200, 255, 46, 0.14);
+  --color-gold: #e2b659;
+  --color-gold-dim: rgba(226, 182, 89, 0.16);
+  --color-ivory: #f4f1e8;
+  --color-ash: #a9a79d;
+  --color-ash-soft: #7f7f75;
+  --color-alabaster: #f2ede2;
+  --color-alabaster-deep: #e6dfd0;
+  --color-ink-dark: #0a0d0a;
+  --color-ink-dark-muted: #4b4a42;
+
+  /* Backwards-mapped semantic tokens for clean cohesion */
+  --color-cream: #080a08;
+  --color-paper: #121712;
+  --color-paper-deep: #182018;
+  --color-ink: #f4f1e8;
+  --color-ink-muted: #a9a79d;
+  --color-ink-soft: #87867c;
+  --color-forest: #c8ff2e;
+  --color-forest-dark: #d7ff59;
+  --color-forest-soft: rgba(200, 255, 46, 0.12);
+  --color-pine: #0b0f0b;
+  --color-pine-deep: #060806;
+  --color-sage: #c8ff2e;
+  --color-rule: rgba(244, 241, 232, 0.13);
+  --color-rule-strong: rgba(244, 241, 232, 0.24);
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+}
+
+/* Signature custom cursor hides default pointer strictly on fine-pointer desktops */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"],
+  body.custom-cursor-active [role="tab"],
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active select {
+    cursor: none !important;
+  }
+}
+
+/* Editorial Fraunces high-contrast tuning */
+.font-editorial {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-weight: 380;
+  letter-spacing: -0.025em;
+}
+
+.font-editorial-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  font-weight: 340;
+  letter-spacing: -0.02em;
+}
+
+.font-editorial-body {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 24, "SOFT" 30, "WONK" 0;
+  font-weight: 400;
+}
+
+/* Surface contrast bands */
+.band-obsidian {
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
+}
+
+.band-charcoal {
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+
+.band-alabaster {
+  background-color: var(--color-alabaster);
+  color: var(--color-ink-dark);
+}
+
+.band-alabaster :focus-visible {
+  outline-color: var(--color-ink-dark);
+}
+
+.band-pine {
+  background-color: #070a07;
+  color: var(--color-ivory);
+}
+
+.band-lime {
+  background-color: var(--color-lime);
+  color: var(--color-obsidian);
+}
+
+/* Evolving subtle architectural mesh & diamond grids */
+.bg-tibeb-grid {
+  background-image:
+    linear-gradient(rgba(226, 182, 89, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 182, 89, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-diagonal-weave {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(200, 255, 46, 0.025) 0px,
+      rgba(200, 255, 46, 0.025) 1px,
+      transparent 1px,
+      transparent 38px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(226, 182, 89, 0.025) 0px,
+      rgba(226, 182, 89, 0.025) 1px,
+      transparent 1px,
+      transparent 38px
+    );
+}
+
+.bg-alabaster-grid {
+  background-image:
+    linear-gradient(rgba(10, 13, 10, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 13, 10, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Dimensional studio glass card surface */
+.glass-studio {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 27, 22, 0.78) 0%,
+    rgba(12, 16, 12, 0.88) 100%
+  );
+  border: 1px solid rgba(244, 241, 232, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px -28px rgba(0, 0, 0, 0.85);
+}
+
+/* Horizontal infinite marquees (compositor-only transform) */
+@keyframes cwp-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cwp-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cwp-marquee 40s linear infinite;
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cwp-marquee 58s linear infinite;
+}
+
+.marquee-track-photos {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cwp-marquee-reverse 54s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:hover .marquee-track-slow,
+.marquee-wrapper:hover .marquee-track-photos {
+  animation-play-state: paused;
+}
+
+/* Circular orbital spin */
+@keyframes cwp-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cwp-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.stamp-spin {
+  animation: cwp-spin-slow 24s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-spin {
+  animation: cwp-spin-slow 9s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-spin-reverse {
+  animation: cwp-spin-reverse 14s linear infinite;
+  transform-origin: center;
+}
+
+/* Organic floating drift on hero photography & geometric accents */
+@keyframes cwp-float-a {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tilt, -3deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(var(--tilt, -3deg));
+  }
+}
+
+@keyframes cwp-float-b {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tilt, 3deg));
+  }
+  50% {
+    transform: translateY(8px) rotate(var(--tilt, 3deg));
+  }
+}
+
+.hero-card-a {
+  animation: cwp-float-a 7.2s ease-in-out infinite;
+}
+
+.hero-card-b {
+  animation: cwp-float-b 8.4s ease-in-out infinite;
+}
+
+/* Cycling word transition */
+@keyframes cwp-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.word-cycle-enter {
+  animation: cwp-word-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Click ripple for signature custom cursor */
+@keyframes cwp-cursor-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.cursor-ripple {
+  animation: cwp-cursor-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Vertical scrolling text ribbon */
+@keyframes cwp-marquee-vertical {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.vertical-ribbon-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: cwp-marquee-vertical 28s linear infinite;
+}
+
+/* Dimensional studio shadows */
+.photo-card-shadow {
+  box-shadow:
+    0 24px 54px -22px rgba(0, 0, 0, 0.78),
+    0 2px 10px -2px rgba(0, 0, 0, 0.45);
+}
+
+.photo-card-shadow-light {
+  box-shadow:
+    0 24px 48px -22px rgba(10, 13, 10, 0.34),
+    0 2px 8px -2px rgba(10, 13, 10, 0.12);
+}
+
+/* Subtle metallic text highlight */
+.text-gold-shimmer {
+  background: linear-gradient(120deg, #e2b659 0%, #f5df9c 45%, #c8ff2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .marquee-track-slow,
+  .marquee-track-photos,
+  .stamp-spin,
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .hero-card-a,
+  .hero-card-b,
+  .vertical-ribbon-track,
+  .word-cycle-enter,
+  .cursor-ripple {
+    animation: none !important;
+  }
+}
+
+/* Pause background homepage animations while full-screen intro covers viewport */
+.intro-active .marquee-track,
+.intro-active .marquee-track-slow,
+.intro-active .marquee-track-photos,
+.intro-active .stamp-spin,
+.intro-active .hero-card-a,
+.intro-active .hero-card-b,
+.intro-active .vertical-ribbon-track {
+  animation-play-state: paused !important;
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
